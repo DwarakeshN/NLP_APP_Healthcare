@@ -1,26 +1,27 @@
-"""Streamlit frontend for the Multimodal RAG system (Group 133, Healthcare).
+"""Streamlit app for the Multimodal RAG system (Group 133, Healthcare).
 
-Run (backend first):
-    uvicorn app.main:app --port 8000
-    streamlit run frontend/streamlit_app.py
-
-Layout follows the assignment specification exactly:
-- controls: multimodal bulk upload + modality filter
-- two-column results: synthesised answer | retrieved evidence
-  (text excerpts, tables, image thumbnails, similarity scores)
-- exportable Q&A session with per-answer modality attribution
+Runs the RAG pipeline in-process (suitable for Streamlit Community Cloud)
+and automatically indexes the default dataset/ on first startup.
 """
 from __future__ import annotations
 
 import csv
 import io
 import json
-import os
+import sys
+from pathlib import Path
 
-import requests
 import streamlit as st
 
-BACKEND = os.getenv("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from app import config  # noqa: E402
+from app.embeddings import Embedder  # noqa: E402
+from app.generation import generate_answer  # noqa: E402
+from app.ingestion import IMAGE_EXTS  # noqa: E402
+from app.vectorstore import VectorStore  # noqa: E402
 
 st.set_page_config(page_title="Multimodal RAG — Healthcare",
                    page_icon="🏥", layout="wide")
@@ -41,34 +42,36 @@ MODALITY_LABELS = {
 }
 
 
-def api_get(path: str, timeout: int = 10):
-    try:
-        resp = requests.get(f"{BACKEND}{path}", timeout=timeout)
-        resp.raise_for_status()
-        return resp.json()
-    except Exception as exc:
-        st.error(f"Backend unreachable at {BACKEND} ({exc}). "
-                 "Start it with: uvicorn app.main:app --port 8000")
+def _dataset_files() -> list[Path]:
+    return [
+        p for p in sorted(config.DATASET_DIR.rglob("*"))
+        if p.is_file() and p.suffix.lower() in ({".pdf", ".txt"} | IMAGE_EXTS)
+    ]
+
+
+@st.cache_resource(show_spinner="Starting up and indexing healthcare dataset…")
+def get_engine() -> tuple[Embedder, VectorStore]:
+    embedder = Embedder()
+    store = VectorStore(embedder)
+    if store.stats()["total_chunks"] == 0:
+        files = _dataset_files()
+        if files:
+            store.ingest_files(files)
+    return embedder, store
+
+
+def media_file(rel_path: str | None) -> str | None:
+    if not rel_path:
         return None
-
-
-def api_post(path: str, timeout: int = 600, **kwargs):
-    try:
-        resp = requests.post(f"{BACKEND}{path}", timeout=timeout, **kwargs)
-        resp.raise_for_status()
-        return resp.json()
-    except Exception as exc:
-        st.error(f"Request to {path} failed: {exc}")
-        return None
-
-
-def media_url(rel_path: str | None) -> str | None:
-    return f"{BACKEND}/media/{rel_path}" if rel_path else None
+    target = (config.BASE_DIR / rel_path).resolve()
+    return str(target) if target.is_file() else None
 
 
 # --------------------------------------------------------------------------
 if "history" not in st.session_state:
     st.session_state.history = []
+
+embedder, store = get_engine()
 
 st.title("🏥 Multimodal RAG for Healthcare Documents")
 st.caption("Group 133 · Assignment 1 (GS-6) · Text, tables, charts and "
@@ -77,33 +80,34 @@ st.caption("Group 133 · Assignment 1 (GS-6) · Text, tables, charts and "
 # Sidebar ---------------------------------------------------------------
 with st.sidebar:
     st.header("System status")
-    health = api_get("/health")
-    if health:
-        mode = health["embedding_mode"]
-        if mode == "unloaded":  # models load lazily on first index/query
-            mode = "MiniLM + CLIP (loads on first use)"
-        st.success(f"Backend online · embeddings: `{mode}`")
-        st.caption("Answer generation: " +
-                   (f"LLM/VLM `{health['llm_model']}`" if health["llm_configured"]
-                    else "offline extractive synthesiser (set LLM_API_KEY in .env for LLM/VLM)"))
-        idx = health["index"]
-        st.metric("Indexed chunks", idx["total_chunks"])
-        st.write(f"Text: {idx['by_modality']['text']} · "
-                 f"Tables: {idx['by_modality']['table']} · "
-                 f"Images: {idx['by_modality']['image']}")
+    idx = store.stats()
+    mode = embedder.mode
+    if mode == "unloaded":
+        mode = "MiniLM + CLIP (loads on first use)"
+    st.success(f"Engine online · embeddings: `{mode}`")
+    st.caption(
+        "Answer generation: "
+        + (f"LLM/VLM `{config.LLM_MODEL}`" if config.LLM_API_KEY
+           else "offline extractive synthesiser")
+    )
+    st.metric("Indexed chunks", idx["total_chunks"])
+    st.write(f"Text: {idx['by_modality']['text']} · "
+             f"Tables: {idx['by_modality']['table']} · "
+             f"Images: {idx['by_modality']['image']}")
+
     st.divider()
     st.header("Index the dataset")
-    if st.button("Index default healthcare dataset", use_container_width=True):
-        with st.spinner("Extracting text/tables/images and embedding… "
-                        "first run also downloads the embedding models."):
-            result = api_post("/ingest-default?reset=true", timeout=1800)
-        if result:
-            st.success(f"Indexed {result['files_indexed']} files · "
-                       f"{result['total_chunks']['total']} chunks "
-                       f"({result['total_chunks']['text']} text, "
-                       f"{result['total_chunks']['table']} tables, "
-                       f"{result['total_chunks']['image']} images)")
-            st.rerun()
+    if st.button("Re-index default healthcare dataset", use_container_width=True):
+        with st.spinner("Extracting text/tables/images and embedding…"):
+            store.reset()
+            files = _dataset_files()
+            result = store.ingest_files(files)
+        st.success(f"Indexed {len(files)} files · "
+                   f"{result['total_chunks']['total']} chunks "
+                   f"({result['total_chunks']['text']} text, "
+                   f"{result['total_chunks']['table']} tables, "
+                   f"{result['total_chunks']['image']} images)")
+        st.rerun()
 
 tab_ask, tab_upload = st.tabs(["🔎 Ask questions", "⬆️ Upload & index documents"])
 
@@ -118,13 +122,37 @@ with tab_ask:
     top_k = col_k.slider("Evidence chunks (top-k)", 3, 10, 6)
 
     if st.button("Ask", type="primary"):
-        with st.spinner("Retrieving text and visual evidence…"):
-            payload = api_post("/query", json={
-                "question": question,
-                "modality": MODALITY_LABELS[modality_label],
-                "top_k": top_k,
-            }, timeout=300)
-        if payload:
+        if not question.strip():
+            st.warning("Please enter a question.")
+        else:
+            modality = MODALITY_LABELS[modality_label]
+            with st.spinner("Retrieving text and visual evidence…"):
+                chunks = store.retrieve(question.strip(), modality, top_k)
+                answer, gen_mode, attribution = generate_answer(
+                    question.strip(), chunks)
+                payload = {
+                    "question": question.strip(),
+                    "modality_filter": modality,
+                    "answer": answer,
+                    "generation_mode": gen_mode,
+                    "embedding_mode": embedder.mode,
+                    "attribution": attribution,
+                    "results": [
+                        {
+                            "rank": i + 1,
+                            "chunk_id": c.chunk_id,
+                            "modality": c.modality,
+                            "source_file": c.source_file,
+                            "page": c.page,
+                            "score": c.score,
+                            "text": c.text,
+                            "caption": c.caption,
+                            "image_path": c.image_path,
+                            "thumb_path": c.thumb_path,
+                        }
+                        for i, c in enumerate(chunks)
+                    ],
+                }
             st.session_state.history.append(payload)
             st.session_state.last_result = payload
 
@@ -158,9 +186,9 @@ with tab_ask:
                     f"`{item['source_file']}`" +
                     (f", p.{item['page']}" if item["page"] else ""))
                 if item["modality"] == "image":
-                    url = media_url(item["thumb_path"] or item["image_path"])
-                    if url:
-                        st.image(url, caption=item["caption"][:240])
+                    img_file = media_file(item["thumb_path"] or item["image_path"])
+                    if img_file:
+                        st.image(img_file, caption=item["caption"][:240])
                     else:
                         st.caption(item["caption"][:300])
                 else:
@@ -176,21 +204,20 @@ with tab_upload:
         "Multimodal upload", type=["pdf", "txt", "png", "jpg", "jpeg"],
         accept_multiple_files=True)
     if uploads and st.button("Upload & index", type="primary"):
-        files_payload = [
-            ("files", (f.name, f.getvalue(),
-                       f.type or "application/octet-stream"))
-            for f in uploads
-        ]
+        saved: list[Path] = []
+        for f in uploads:
+            dest = config.UPLOAD_DIR / Path(f.name).name
+            dest.write_bytes(f.getvalue())
+            saved.append(dest)
         with st.spinner("Ingesting uploaded files…"):
-            result = api_post("/ingest", files=files_payload, timeout=1800)
-        if result:
-            st.success(f"Indexed {result['files_indexed']} file(s): "
-                       f"{result['total_chunks']['total']} chunks "
-                       f"({result['total_chunks']['text']} text, "
-                       f"{result['total_chunks']['table']} tables, "
-                       f"{result['total_chunks']['image']} images)")
-            st.json(result["files"])
-            st.rerun()
+            result = store.ingest_files(saved)
+        st.success(f"Indexed {len(saved)} file(s): "
+                   f"{result['total_chunks']['total']} chunks "
+                   f"({result['total_chunks']['text']} text, "
+                   f"{result['total_chunks']['table']} tables, "
+                   f"{result['total_chunks']['image']} images)")
+        st.json(result["files"])
+        st.rerun()
 
 # Export ----------------------------------------------------------------
 st.divider()
