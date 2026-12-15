@@ -1,0 +1,50 @@
+Supplementary Notes: Type 2 Diabetes - Overview and Prevention
+Group 133 - Multimodal RAG Healthcare Dataset (Assignment 1, GS-6)
+Source basis: WHO fact material on diabetes and NCD statistics in the
+World Health Statistics 2024 and NCD Progress Monitor 2022 reports in
+01_long_pdfs/. Paraphrased study notes for coursework only - not medical
+advice.
+
+What diabetes is
+Diabetes mellitus is a chronic metabolic condition characterised by raised
+blood glucose (hyperglycaemia) resulting from defects in insulin production,
+insulin action, or both. Over time, persistently high glucose damages the
+heart, blood vessels, eyes, kidneys, and nerves.
+
+Type 1 vs type 2
+- Type 1 diabetes: the pancreas produces little or no insulin, usually
+  diagnosed in childhood or young adulthood; requires lifelong insulin.
+- Type 2 diabetes: the body becomes resistant to insulin and/or produces
+  insufficient insulin; it is the most common form and is strongly linked
+  to excess body weight and physical inactivity.
+- Gestational diabetes occurs during pregnancy and increases later risk of
+  type 2 diabetes for both mother and child.
+
+Common symptoms (type 2 often develops gradually)
+- Increased thirst and frequent urination
+- Unexplained weight loss
+- Fatigue, blurred vision, and slow-healing wounds
+- Tingling or numbness in hands or feet
+
+Prevention and delay
+Evidence from lifestyle programmes shows that type 2 diabetes can often be
+prevented or delayed by:
+1. Maintaining a healthy body weight.
+2. At least 30 minutes of regular moderate-intensity activity on most days.
+3. A healthy diet emphasising vegetables, fruit, whole grains, legumes, and
+   fish, and limiting sugar-sweetened beverages and saturated fats.
+4. Avoiding tobacco, since smoking independently raises cardiovascular risk
+   in people with diabetes.
+
+Why screening matters
+Many people with raised glucose have no symptoms. Early detection through
+fasting glucose or HbA1c testing allows lifestyle intervention before
+complications develop. Diabetes multiplies the risk of heart attack and
+stroke, so blood pressure and cholesterol control are managed alongside
+glucose in clinical care.
+
+Why this file is in the dataset
+This note supplies plain-text evidence about diabetes at household level.
+It complements the country-level diabetes prevalence charts and tables in
+the long WHO PDFs, letting evaluators test numerical chart questions
+against narrative text questions in the same domain.

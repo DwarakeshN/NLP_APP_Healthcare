@@ -1,0 +1,42 @@
+INFO:     Started server process [31952]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49921 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49922 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49923 - "GET /media/data/thumbnails/anatomy_heart_diagram_thumb.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49924 - "GET /media/app/main.py HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49925 - "GET /media/dataset/04_images/anatomy_heart_diagram.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52031 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64600 - "GET /health HTTP/1.1" 200 OK
+2026-12-15 04:29:08,390 embeddings INFO Loading text model sentence-transformers/all-MiniLM-L6-v2 ...
+2026-12-15 04:29:08,394 sentence_transformers.base.model INFO No device provided, using cpu
+2026-12-15 04:29:08,755 httpx2 INFO HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-15 04:29:08,761 sentence_transformers.base.model INFO Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 2389.00it/s]
+2026-12-15 04:29:09,244 httpx2 INFO HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-15 04:29:09,459 httpx2 INFO HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-15 04:29:09,736 httpx2 INFO HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-15 04:29:09,739 embeddings INFO Loading CLIP model clip-ViT-B-32 ...
+2026-12-15 04:29:09,743 sentence_transformers.base.model INFO No device provided, using cpu
+INFO:     127.0.0.1:53899 - "GET /health HTTP/1.1" 200 OK
+2026-12-15 04:29:09,956 httpx2 INFO HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/clip-ViT-B-32 "HTTP/1.1 200 OK"
+2026-12-15 04:29:09,960 sentence_transformers.base.model INFO Loading SentenceTransformer model from sentence-transformers/clip-ViT-B-32.
+2026-12-15 04:29:10,202 httpx2 INFO HTTP Request: HEAD https://huggingface.co/sentence-transformers/clip-ViT-B-32/resolve/327ab6726d33c0e22f920c83f2ff9e4bd38ca37f/0_CLIPModel/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-15 04:29:10,202 huggingface_hub.utils._http WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-15 04:29:10,465 httpx2 INFO HTTP Request: HEAD https://huggingface.co/sentence-transformers/clip-ViT-B-32/resolve/327ab6726d33c0e22f920c83f2ff9e4bd38ca37f/0_CLIPModel/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-12-15 04:29:10,672 httpx2 INFO HTTP Request: HEAD https://huggingface.co/sentence-transformers/clip-ViT-B-32/resolve/327ab6726d33c0e22f920c83f2ff9e4bd38ca37f/0_CLIPModel/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-12-15 04:29:10,890 httpx2 INFO HTTP Request: HEAD https://huggingface.co/sentence-transformers/clip-ViT-B-32/resolve/327ab6726d33c0e22f920c83f2ff9e4bd38ca37f/0_CLIPModel/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-12-15 04:29:11,103 httpx2 INFO HTTP Request: HEAD https://huggingface.co/sentence-transformers/clip-ViT-B-32/resolve/327ab6726d33c0e22f920c83f2ff9e4bd38ca37f/0_CLIPModel/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-12-15 04:29:11,319 httpx2 INFO HTTP Request: HEAD https://huggingface.co/sentence-transformers/clip-ViT-B-32/resolve/327ab6726d33c0e22f920c83f2ff9e4bd38ca37f/0_CLIPModel/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-12-15 04:29:11,584 httpx2 INFO HTTP Request: HEAD https://huggingface.co/sentence-transformers/clip-ViT-B-32/resolve/327ab6726d33c0e22f920c83f2ff9e4bd38ca37f/0_CLIPModel/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  11%|#1        | 45/398 [00:00<00:00, 442.26it/s]Loading weights:  24%|##4       | 96/398 [00:00<00:00, 470.85it/s]Loading weights:  36%|###6      | 144/398 [00:00<00:00, 387.39it/s]Loading weights:  46%|####6     | 185/398 [00:00<00:00, 341.92it/s]Loading weights: 100%|##########| 398/398 [00:00<00:00, 734.91it/s]
+2026-12-15 04:29:12,669 httpx2 INFO HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/clip-ViT-B-32/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-15 04:29:12,978 httpx2 INFO HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/clip-ViT-B-32/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-15 04:29:13,226 httpx2 INFO HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/clip-ViT-B-32/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-15 04:29:13,346 embeddings INFO Embedding mode: transformers
+INFO:     127.0.0.1:64601 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55140 - "GET /media/data/thumbnails/WHO_Patient_Safety_Making_Health_Care_Sa_e814b1_p12_0_fddbdb0a_thumb.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59253 - "GET /media/data/thumbnails/WHO_Patient_Safety_Making_Health_Care_Sa_e814b1_p15_0_553c75ce_thumb.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55140 - "GET /media/data/thumbnails/WHO_Patient_Safety_Making_Health_Care_Sa_e814b1_p14_2_17ac5350_thumb.jpg HTTP/1.1" 200 OK

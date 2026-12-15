@@ -1,0 +1,16 @@
+# Multimodal RAG - Group 133 (Healthcare)
+# CPU-only PyTorch is recommended first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+streamlit>=1.41
+PyMuPDF>=1.24
+pdfplumber>=0.11
+Pillow>=10.0
+chromadb>=0.5
+sentence-transformers>=3.0
+numpy>=1.26
+requests>=2.32
+pytesseract>=0.3.10  # optional OCR; also needs the tesseract binary

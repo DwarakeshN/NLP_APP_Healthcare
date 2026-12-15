@@ -1,0 +1,43 @@
+Supplementary Notes: Patient Safety and Safe Medication Use
+Group 133 - Multimodal RAG Healthcare Dataset (Assignment 1, GS-6)
+Source basis: WHO "Patient Safety: Making health care safer" brochure and
+WHO "5 moments for medication safety" infographic in 02_short_pdfs/.
+Paraphrased study notes for coursework only - not medical advice.
+
+Why patient safety matters
+Unsafe care is a major cause of avoidable harm worldwide. Adverse events
+in hospitals often involve medication errors, healthcare-associated
+infection, unsafe surgical care, or diagnostic delay. Most are preventable
+with system design: clear protocols, checklists, and open communication
+between staff and patients.
+
+Medication safety: five moments to pause before giving a medication
+Health workers should pause and check at five key moments:
+1. Before transcribing or dispensing a medication order.
+2. Before administering a medication (right patient, right medication,
+   right dose, right route, right time).
+3. Before handing a patient their medication with counselling.
+4. Before a patient self-administers a medication.
+5. Before a patient leaves the facility with their medicines.
+
+What patients can do
+- Keep an up-to-date list of all medicines, including over-the-counter and
+  herbal products, and show it at every appointment.
+- Ask what each medicine is for, how and when to take it, and what side
+  effects to watch for.
+- Confirm allergies with every new clinician and pharmacist.
+- Never share prescribed medicines or take someone else's prescription.
+- Store medicines safely, out of reach of children, and check expiry dates.
+
+Hand hygiene and infection prevention
+Hand hygiene at the point of care is the single most effective action to
+reduce healthcare-associated infections. The WHO model promotes five
+moments for hand hygiene: before touching a patient, before a clean or
+aseptic procedure, after body-fluid exposure risk, after touching a
+patient, and after touching patient surroundings.
+
+Why this file is in the dataset
+This note is the plain-text counterpart of two visual short PDFs. A good
+multimodal system should be able to answer "what are the five moments for
+medication safety?" from the infographic even when text-only retrieval is
+disabled, and to combine both sources when all modalities are enabled.

@@ -1,0 +1,47 @@
+Supplementary Notes: Cardiovascular Risk and Prevention
+Group 133 - Multimodal RAG Healthcare Dataset (Assignment 1, GS-6)
+Source basis: WHO public guidance on cardiovascular diseases and the
+"Avoiding Heart Attacks and Strokes" booklet (WHO, 2005). Paraphrased
+study notes for coursework only - not medical advice.
+
+Overview
+Cardiovascular diseases (CVDs) are a group of disorders of the heart and
+blood vessels, including coronary heart disease, cerebrovascular disease
+(stroke), and hypertension. They remain a leading cause of death globally,
+but a large share of premature CVD is preventable through population-wide
+risk reduction and individual lifestyle change.
+
+Major modifiable risk factors
+1. Tobacco use - smoking damages blood vessels and roughly doubles the
+   risk of coronary heart disease and stroke. Quitting produces measurable
+   risk reduction within a few years.
+2. Unhealthy diet - diets high in salt, saturated fat, and free sugars and
+   low in fruit, vegetables, and whole grains raise blood pressure,
+   cholesterol, and obesity risk.
+3. Physical inactivity - regular aerobic activity lowers blood pressure,
+   improves insulin sensitivity, and helps maintain healthy weight.
+4. Harmful alcohol use - heavy episodic drinking raises blood pressure and
+   stroke risk.
+5. Raised blood pressure, cholesterol, and blood glucose - these are often
+   symptomless ("silent") risk factors that require periodic screening.
+
+Warning signs requiring urgent care
+- Chest pain or discomfort, often radiating to the arm, jaw, or back.
+- Sudden weakness or numbness of the face, arm, or leg, especially on one side.
+- Sudden confusion, trouble speaking, or trouble understanding speech.
+- Sudden vision problems, severe headache, or loss of balance.
+
+Prevention points for the general public
+- Do not smoke; avoid second-hand smoke where possible.
+- Eat at least 400 g of fruit and vegetables per day and limit salt intake.
+- Be physically active on most days (about 150 minutes of moderate activity
+  per week is a commonly used public-health target for adults).
+- Limit alcohol; avoid binge drinking.
+- Know your numbers: get blood pressure, cholesterol, and blood glucose
+  checked periodically, especially after age 40 or with a family history.
+
+Why this file is in the dataset
+This note supplies the plain-text modality for cardiovascular queries. It
+pairs with the WHO heart booklet in 02_short_pdfs/ and the anatomical heart
+image in 04_images/, so the system can be tested on whether an answer uses
+text evidence, visual evidence, or both.
