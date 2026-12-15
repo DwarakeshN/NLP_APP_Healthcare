@@ -13,4 +13,4 @@ chromadb>=0.5
 sentence-transformers>=3.0
 numpy>=1.26
 requests>=2.32
-pytesseract>=0.3.10  # optional OCR; also needs the tesseract binary
+pytesseract>=0.3.10  # optional OCR; also needs tesseract binary
